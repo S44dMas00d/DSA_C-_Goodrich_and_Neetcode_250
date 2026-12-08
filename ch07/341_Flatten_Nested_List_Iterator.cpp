@@ -99,3 +99,8 @@ public:
         return ready;
     }
 };
+
+int main()
+{
+    return 0;
+}
