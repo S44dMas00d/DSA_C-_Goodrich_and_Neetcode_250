@@ -34,6 +34,12 @@ int main()
     HeapPriorityQueue<int, isLessInt>::Position pos
         = HeapPriorityQueueObj.find(25);
     *pos = 2;
-    HeapPriorityQueueObj.reorder(pos);
+    HeapPriorityQueue<int, isLessInt>::Position posNew
+        = HeapPriorityQueueObj.reorderWNewPos(pos);
+    HeapPriorityQueue<int, isLessInt>::Position pos2
+        = HeapPriorityQueueObj.find(233);
+    // cout << pos2 << endl;
+    cout << *pos2 << endl;
+    cout << &pos2 << endl;
     return 0;
 }

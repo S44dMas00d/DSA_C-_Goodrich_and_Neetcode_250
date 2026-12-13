@@ -20,15 +20,19 @@ protected:
     {
         return p - V.begin();
     }
+    // refresh element_pos_map:
+    void refresh_map()
+    {
+        for (auto it = V.begin() + 1; it != V.end(); ++it)
+            element_pos_map[*it] = it;
+    }
 
 public:
-    VectorCompleteTree(int capacity = 50)
+    VectorCompleteTree()
         : V(1)
         , element_pos_map()
     {
-        V.reserve(capacity);
     }
-
     int size() const
     {
         return V.size() - 1;
@@ -63,7 +67,12 @@ public:
     }
     Position find(const E& e)
     {
-        return element_pos_map[e];
+        // return element_pos_map[e];
+        auto it = element_pos_map.find(e);
+        if (it != element_pos_map.end()) {
+            return it->second;
+        }
+        return V.end();
     }
     Position last()
     {
@@ -71,9 +80,14 @@ public:
     }
     void addLast(const E& e)
     {
+        size_t oldCapacity = V.capacity();
         V.push_back(e);
-        // element_pos_map[e] = std::prev(V.end());
-        element_pos_map[e] = pos(static_cast<int>(V.size()) - 1);
+        bool reallocated = V.capacity() != oldCapacity;
+        if (reallocated) {
+            refresh_map();
+        } else {
+            element_pos_map[e] = pos(static_cast<int>(V.size()) - 1);
+        }
     }
     void removeLast()
     {

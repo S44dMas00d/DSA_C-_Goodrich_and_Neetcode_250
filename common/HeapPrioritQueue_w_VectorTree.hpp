@@ -11,7 +11,7 @@ private:
 
 public:
     using Position = typename VectorCompleteTree<E>::Position;
-    HeapPriorityQueue(int capacity = 50);
+    HeapPriorityQueue();
     int size() const;
     bool empty() const;
     void insert(const E& e);
@@ -24,8 +24,8 @@ public:
 };
 
 template <typename E, typename C>
-HeapPriorityQueue<E, C>::HeapPriorityQueue(int capacity)
-    : T(capacity)
+HeapPriorityQueue<E, C>::HeapPriorityQueue()
+    : T()
 {
 }
 
