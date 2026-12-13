@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <list>
 
 template <typename E, typename C>
@@ -14,10 +15,12 @@ public:
     int size() const;
     bool empty() const;
     Position insert(const E& e);
+    Position find(const E& e);
     const E& min() const;
     void removeMin();
     void remove(const Position& p);
     Position replace(const Position& p, const E& e);
+    void reorder(const Position& p);
 };
 
 template <typename E, typename C>
@@ -41,6 +44,13 @@ AdaptPriorityQueue<E, C>::insert(const E& e)
         ++p;
     L.insert(p, e);
     Position pos = --p;
+    return pos;
+}
+template <typename E, typename C>
+AdaptPriorityQueue<E, C>::Position
+AdaptPriorityQueue<E, C>::find(const E& e)
+{
+    Position pos = std::find(L.begin(), L.end(), e);
     return pos;
 }
 
@@ -70,4 +80,22 @@ AdaptPriorityQueue<E, C>::replace(
 {
     L.erase(p);
     return insert(e);
+}
+
+template <typename E, typename C>
+void AdaptPriorityQueue<E, C>::reorder(
+    const Position& p)
+{
+    Position newpos = std::next(p);
+    if (newpos != L.end() && isLess(*newpos, *p)) {
+        // move right
+        while (newpos != L.end() && isLess(*newpos, *p))
+            ++newpos;
+    } else {
+        // move left: compare with the node BEFORE newpos
+        newpos = p;
+        while (newpos != L.begin() && isLess(*p, *std::prev(newpos)))
+            --newpos;
+    }
+    L.splice(newpos, L, p); // inserts p before newpos
 }

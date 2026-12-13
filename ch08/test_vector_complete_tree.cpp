@@ -18,6 +18,8 @@ int main()
     cout << VectorCompleteTreeInstance.size() << endl;
     VectorCompleteTreeInstance.removeLast();
     cout << *VectorCompleteTreeInstance.last() << endl;
+    VectorCompleteTreeInstance.swap(VectorCompleteTreeInstance.last(),
+        VectorCompleteTreeInstance.root());
 
     return 0;
 }
