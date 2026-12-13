@@ -17,6 +17,7 @@ public:
     Position insert(const E& e);
     Position find(const E& e);
     const E& min() const;
+    const E& max() const;
     void removeMin();
     void remove(const Position& p);
     Position replace(const Position& p, const E& e);
@@ -54,6 +55,11 @@ AdaptPriorityQueue<E, C>::find(const E& e)
     return pos;
 }
 
+template <typename E, typename C>
+const E& AdaptPriorityQueue<E, C>::max() const
+{
+    return L.back();
+}
 template <typename E, typename C>
 const E& AdaptPriorityQueue<E, C>::min() const
 {
